@@ -304,7 +304,7 @@ export async function listInvestors(client: Client, status?: string, owner?: str
   }
   if (owner && owner.trim() && owner.trim().toLowerCase() !== "all") {
     const target = owner.trim().toLowerCase();
-    return all.filter(i => (i.owner || "Guy").trim().toLowerCase() === target);
+    return all.filter(i => ownerMatches(i.owner, target));
   }
   return all;
 }
@@ -548,7 +548,7 @@ export function summary(
   if (expertField) investors = investors.filter(i => (i.expert_field || "Law Firms") === expertField);
   if (filters?.owner && filters.owner.trim() && filters.owner.trim().toLowerCase() !== "all") {
     const targetOwner = filters.owner.trim().toLowerCase();
-    investors = investors.filter(i => (i.owner || "Guy").trim().toLowerCase() === targetOwner);
+    investors = investors.filter(i => ownerMatches(i.owner, targetOwner));
   }
   if (filters?.range && filters.range !== "all") {
     const range = filters.range;
@@ -901,4 +901,13 @@ export async function addCustomExpertType(client: Client, rawName: unknown) {
     // ignore
   }
   return listExpertTypes(client);
+}
+
+/** Team members are named "Eduardo Coelho" while records store owner "Eduardo": match full name or first name. */
+export function ownerMatches(recordOwner: string | null | undefined, target: string): boolean {
+  const a = (recordOwner || "Guy").trim().toLowerCase();
+  const b = target.trim().toLowerCase();
+  if (a === b) return true;
+  const fa = a.split(/\s+/)[0], fb = b.split(/\s+/)[0];
+  return !!fa && (a === fb || b === fa);
 }

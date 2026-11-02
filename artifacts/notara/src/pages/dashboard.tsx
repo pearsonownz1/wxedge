@@ -336,7 +336,12 @@ export default function Dashboard() {
     let base = filterByWorkspace(list.data ?? [], workspaceMode, expertField);
     if (workspaceOwner !== "All") {
       const target = workspaceOwner.toLowerCase();
-      base = base.filter((i) => String((i as any).owner || "Guy").toLowerCase() === target);
+      base = base.filter((i) => {
+        const a = String((i as any).owner || "Guy").trim().toLowerCase();
+        if (a === target) return true;
+        const fa = a.split(/\s+/)[0], ft = target.split(/\s+/)[0];
+        return !!fa && (a === ft || target === fa);
+      });
     }
     return base;
   }, [list.data, workspaceMode, expertField, workspaceOwner]);

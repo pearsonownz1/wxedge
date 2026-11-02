@@ -48217,7 +48217,7 @@ async function listInvestors(client, status, owner) {
   }
   if (owner && owner.trim() && owner.trim().toLowerCase() !== "all") {
     const target = owner.trim().toLowerCase();
-    return all.filter((i) => (i.owner || "Guy").trim().toLowerCase() === target);
+    return all.filter((i) => ownerMatches(i.owner, target));
   }
   return all;
 }
@@ -48407,7 +48407,7 @@ function summary(investors, now = /* @__PURE__ */ new Date(), expertField, filte
   if (expertField) investors = investors.filter((i) => (i.expert_field || "Law Firms") === expertField);
   if (filters?.owner && filters.owner.trim() && filters.owner.trim().toLowerCase() !== "all") {
     const targetOwner = filters.owner.trim().toLowerCase();
-    investors = investors.filter((i) => (i.owner || "Guy").trim().toLowerCase() === targetOwner);
+    investors = investors.filter((i) => ownerMatches(i.owner, targetOwner));
   }
   if (filters?.range && filters.range !== "all") {
     const range = filters.range;
@@ -48725,6 +48725,13 @@ async function addCustomExpertType(client, rawName) {
   } catch {
   }
   return listExpertTypes(client);
+}
+function ownerMatches(recordOwner, target) {
+  const a = (recordOwner || "Guy").trim().toLowerCase();
+  const b = target.trim().toLowerCase();
+  if (a === b) return true;
+  const fa = a.split(/\s+/)[0], fb = b.split(/\s+/)[0];
+  return !!fa && (a === fb || b === fa);
 }
 
 // src/lib/crmCsv.ts
