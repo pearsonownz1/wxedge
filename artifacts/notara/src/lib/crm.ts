@@ -1,4 +1,4 @@
-export const STATUSES = ['New', 'Contacted', 'Meeting set', 'Proposal sent', 'Contract review', 'Closed', 'Awaiting Gusto Setup'] as const;
+export const STATUSES = ['New', 'Contacted', 'Meeting set', 'Proposal sent', 'Contract review', 'Closed', 'Awaiting Gusto Setup', 'Dropped'] as const;
 export type StageStatus = typeof STATUSES[number];
 export const CLIENT_TYPES = ['new lead', 'cold client', 'active client'] as const;
 export type ClientType = typeof CLIENT_TYPES[number];
@@ -32,6 +32,7 @@ export const STAGE_PROBABILITIES: Record<StageStatus, number> = {
   'Contract review': 0.80,
   'Awaiting Gusto Setup': 0.90,
   'Closed': 1.00,
+  'Dropped': 0.00,
 };
 
 export const FIELDS = [
@@ -42,7 +43,7 @@ export const FIELDS = [
   'pitch_body', 'last_contacted_date', 'next_follow_up_date', 'notes',
 ] as const;
 
-export const SALES_FIELDS_LIST = ['Law Firms', 'Chinese Law', 'Indian Law'] as const;
+export const SALES_FIELDS_LIST = ['Law Firms', 'Chinese Law', 'Indian Law', 'Gov'] as const;
 export const EXPERT_DISCIPLINE_LIST = [
   'Dentistry',
   'Economics',
@@ -68,6 +69,7 @@ export const SALES_FIELD_FILTERS = [
   { value: 'Law Firms' as const, label: 'Brazil' },
   { value: 'Chinese Law' as const, label: 'Chinese Law' },
   { value: 'Indian Law' as const, label: 'Indian Law' },
+  { value: 'Gov' as const, label: 'Gov' },
   { value: 'All' as const, label: 'All Sales' },
 ] as const;
 
@@ -83,6 +85,7 @@ export const EXPERT_FIELD_FILTERS = [
   { value: 'Indian Law' as const, label: 'Indian Law' },
   { value: 'Dentistry' as const, label: 'Dentists' },
   { value: 'Economics' as const, label: 'Economists' },
+  { value: 'Gov' as const, label: 'Gov' },
   { value: 'All' as const, label: 'All' },
 ] as const;
 
@@ -227,6 +230,7 @@ export const STATUS_TONE: Record<string, string> = {
   'Contract review': 'bg-purple-100 text-purple-900 border border-purple-300',
   'Awaiting Gusto Setup': 'bg-amber-100 text-amber-900 border border-amber-300',
   'Closed': 'bg-emerald-100 text-emerald-950 border border-emerald-300',
+  'Dropped': 'bg-rose-100 text-rose-900 border border-rose-300',
 };
 
 export const CLIENT_TYPE_TONE: Record<string, string> = {
